@@ -1,0 +1,1 @@
+This directory stores the automatic test results. Synthetic results are displaid in results.wiki file.
