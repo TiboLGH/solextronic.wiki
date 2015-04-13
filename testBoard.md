@@ -1,6 +1,6 @@
 # Introduction
 
-Cette carte permet de faire les tests basiques de Solextronic en se connectant sur le port DB15 a la place du faisceau classique.
+Cette carte permet de faire les tests basiques de Solextronic en se connectant sur le port DB25 a la place du faisceau classique.
 
 
 # Details
@@ -37,4 +37,5 @@ Dans la 1ere version, le fonctionnement est très basique :
    * régime : 0 complet puis de 200rpm a 12000rpm
    * vitesse : 0 complet puis de 5km/h à 100km/h
 
-Le code du microcontroleur est stocké dans le répertoire hardware/testboard/pic
+Le code du microcontroleur est stocké dans le répertoire hardware/testboard/pic.
+Côté outils de dev, j'utilise [GPUtils](http://gputils.sourceforge.net/) (assembleur, linker...) et une PICKit 1 avec [PIC programmer](http://tfc.duke.free.fr/pickit.html) sous Linux.
