@@ -143,3 +143,51 @@ Il comporte 5 boutons, un LCD 2 lignes/16 caractères et un rétroéclairage 8 c
 
 
 ### 5.2 Menus et affichage
+
+Les menus sont pilotés par 5 boutons : up/down, +/- et OK. On change de menu avec up/down, on change de réglage avec +/-. Le bouton OK permet de valider un choix.
+
+Les menus sont les suivants (simulation LCD par l'applet du site [Avtanski](http://avtanski.net/projects/lcd/)):
+
+**Normal : en alternance**
+
+![LCD Normal](https://github.com/TiboLGH/solextronic/wiki/img/lcd_normal.jpg)
+![LCD Normal2](https://github.com/TiboLGH/solextronic/wiki/img/lcd_normal_2.jpg)
+
+En cas de problème, le fond devient rouge : 
+
+![LCD Normal overheat](https://github.com/TiboLGH/solextronic/wiki/img/lcd_normal_overheat.jpg)
+
+**Etats des entrées :**
+Valeurs ADC brutes:
+
+![LCD input raw](https://github.com/TiboLGH/solextronic/wiki/img/lcd_input_raw.jpg)
+
+En appuyant sur + ou -, valeurs converties: 
+
+![LCD input conv](https://github.com/TiboLGH/solextronic/wiki/img/lcd_input_conv.jpg)
+
+**Ajustement allumage en °**
+
+![LCD ignition](https://github.com/TiboLGH/solextronic/wiki/img/lcd_ign_offset.jpg)
+
+**Ajustement injection : temps d'injection en µs**
+
+![LCD injection duration](https://github.com/TiboLGH/solextronic/wiki/img/lcd_inj_offset.jpg)
+
+**Ajustement injection : début d'injection on °**
+
+![LCD injection duration](https://github.com/TiboLGH/solextronic/wiki/img/lcd_inj_start_offset.jpg)
+
+**Autodignostic (TODO)**
+
+![LCD autodiag](https://github.com/TiboLGH/solextronic/wiki/img/lcd_autodiag.jpg)
+
+**Chrono (TODO)**
+
+![LCD chrono](https://github.com/TiboLGH/solextronic/wiki/img/lcd_chrono.jpg)
+
+Pour le debug, on peut afficher des messages ou déclencher un assert : 
+
+![LCD debug](https://github.com/TiboLGH/solextronic/wiki/img/lcd_debug.jpg)
+
+![LCD assert](https://github.com/TiboLGH/solextronic/wiki/img/lcd_assert.jpg)
