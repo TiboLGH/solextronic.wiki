@@ -15,9 +15,9 @@ Les fonctions suivantes sont disponibles :
 
 # Schema
 
-![http://solextronic.googlecode.com/git/hardware/testBoard/testBoard.png](http://solextronic.googlecode.com/git/hardware/testBoard/testBoard.png)
+![https://github.com/TiboLGH/solextronic/blob/master/hardware/testBoard/testBoard.png](https://github.com/TiboLGH/solextronic/blob/master/hardware/testBoard/testBoard.png)
 
-[En PDF](http://solextronic.googlecode.com/git/hardware/testBoard/testBoard.pdf).
+[En PDF](https://github.com/TiboLGH/solextronic/blob/master/hardware/testBoard/testBoard.pdf).
 
 # PCB
 Pas de PCB, j'utilise une bonne vieille plaque a trous pour cette carte de test.
