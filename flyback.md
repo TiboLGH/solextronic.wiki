@@ -10,13 +10,13 @@ Pour générer la haute tension, on va utiliser un convertisseur DC-DC de topolo
 
 # Schema et PCB : attention ! Non realise !
 
-![http://solextronic.googlecode.com/git/hardware/DCDC/DCDC.png](http://solextronic.googlecode.com/git/hardware/DCDC/DCDC.png)
+![https://github.com/TiboLGH/solextronic/blob/master/hardware/DCDC/DCDC.png](https://github.com/TiboLGH/solextronic/blob/master/hardware/DCDC/DCDC.png)
 
-[En PDF](http://solextronic.googlecode.com/git/hardware/DCDC/DCDC.pdf).
+[En PDF](https://github.com/TiboLGH/solextronic/blob/master/hardware/DCDC/DCDC.pdf).
 
 Un 1er jet du PCB :
 
-![http://solextronic.googlecode.com/git/hardware/DCDC/DCDC_brd.png](http://solextronic.googlecode.com/git/hardware/DCDC/DCDC_brd.png)
+![https://github.com/TiboLGH/solextronic/blob/master/hardware/DCDC/DCDC_brd.png](https://github.com/TiboLGH/solextronic/blob/master/hardware/DCDC/DCDC_brd.png)
 
 # Details
 
