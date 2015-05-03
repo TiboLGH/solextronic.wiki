@@ -28,8 +28,10 @@ Pour ma part, je suis parti sur le Yamaha XMAX 125 (le plus vendu en France) et 
 ### Injecteur
 L'injecteur est celui d'une YZF-R125 (on Google Code), monté sur sa pipe d'admission.
 
-![http://wiki.solextronic.googlecode.com/git/img/injecteur1.jpg](http://wiki.solextronic.googlecode.com/git/img/injecteur1.jpg)
-![http://wiki.solextronic.googlecode.com/git/img/injecteur2.jpg](http://wiki.solextronic.googlecode.com/git/img/injecteur2.jpg)
+![https://github.com/TiboLGH/solextronic/wiki/img/injecteur1.jpg](https://github.com/TiboLGH/solextronic/wiki/img/injecteur1.jpg)
+
+![(https://github.com/TiboLGH/solextronic/wiki/img/injecteur2.jpg]
+(https://github.com/TiboLGH/solextronic/wiki/img/injecteur2.jpg)
 
 #### Débit
 Un banc de test de débit va être réalisé pour mesuré le débit effectif de cet injecteur. Le principe est le suivant :
@@ -58,9 +60,9 @@ La pompe à essence et le régulateur de pression de XMAX 125 sont regroupés da
 L'ensemble est très compacte, mais il va falloir un peu d'astuce pour le caser dans le réservoir rond du Solex et s'assurer que la crépine est toujours au point le plus bas.
 L'alimentation se fait directement en 12v à travers un relais externe.
 
-![http://wiki.solextronic.googlecode.com/git/img/pompe-regulateur.jpg](http://wiki.solextronic.googlecode.com/git/img/pompe-regulateur.jpg)
+![https://github.com/TiboLGH/solextronic/wiki/img/pompe-regulateur.jpg](https://github.com/TiboLGH/solextronic/wiki/img/pompe-regulateur.jpg)
 
-![http://wiki.solextronic.googlecode.com/git/img/regulateur.jpg](http://wiki.solextronic.googlecode.com/git/img/regulateur.jpg)
+![https://github.com/TiboLGH/solextronic/wiki/img/regulateur.jpg](https://github.com/TiboLGH/solextronic/wiki/img/regulateur.jpg)
 
 ### Jauge à essence
 La jauge à essence vient aussi du XMAX 125. C'est le grand tube noir associé à la pompe à essence. Là encore, il va être difficile de l'adapter au réservoir du Solex.
@@ -69,4 +71,4 @@ La jauge à essence vient aussi du XMAX 125. C'est le grand tube noir associé �
 Le schema de Solextronic inclut déjà une grande partie des composants du bloc d'allumage. Il suffit donc d'ajouter une bobine haute-tension, un faisceau HT et un capuchon/antiparasite pour la bougie.
 L'ensemble vient aussi d'un XMAX 125 et sera monté au plus proche de la bougie.
 
-![http://wiki.solextronic.googlecode.com/git/img/bobine.jpg](http://wiki.solextronic.googlecode.com/git/img/bobine.jpg)
+![https://github.com/TiboLGH/solextronic/wiki/img/bobine.jpg](https://github.com/TiboLGH/solextronic/wiki/img/bobine.jpg)
