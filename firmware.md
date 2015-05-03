@@ -141,10 +141,19 @@ Il comporte 5 boutons, un LCD 2 lignes/16 caractères et un rétroéclairage 8 c
 
 ### 5.1 Driver I2C et LCD
 
+Le driver est inspiré du code Adafruit modifié pour fonctionner en C pur sans les libs Arduino et largement allégé.
+Il fonctionne en 4 couches : 
+* la communication I2C bas niveau
+* le pilotage du composant IO expander
+* le pilotage du LCD et des boutons
+* la mécanique des menus
+
 
 ### 5.2 Menus et affichage
 
 Les menus sont pilotés par 5 boutons : up/down, +/- et OK. On change de menu avec up/down, on change de réglage avec +/-. Le bouton OK permet de valider un choix.
+
+Dans le mode normal, le bouton OK permet d'indiquer le début d'un tour.
 
 Les menus sont les suivants (simulation LCD par l'applet du site [Avtanski](http://avtanski.net/projects/lcd/)):
 
@@ -155,7 +164,7 @@ Les menus sont les suivants (simulation LCD par l'applet du site [Avtanski](http
 
 En cas de problème, le fond devient rouge : 
 
-![LCD Normal overheat](https://github.com/TiboLGH/solextronic/wiki/img/lcd_normal_overheat.jpg)
+![LCD Normal overheat](img/lcd_normal_overheat.jpg)
 
 **Etats des entrées :**
 Valeurs ADC brutes:
