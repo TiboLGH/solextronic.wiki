@@ -1,8 +1,9 @@
 # Schema
 
-![http://solextronic.googlecode.com/git/hardware/solextronic.png](http://solextronic.googlecode.com/git/hardware/solextronic.png)
+![https://github.com/TiboLGH/solextronic/blob/master/hardware/solextronic.png]
+(https://github.com/TiboLGH/solextronic/blob/master/hardware/solextronic.png)
 
-[En PDF](http://solextronic.googlecode.com/git/hardware/solextronic.pdf).
+[En PDF](https://github.com/TiboLGH/solextronic/blob/master/hardware/solextronic.pdf).
 
 ## 1. Carte principale
 ### 1.1. Affectation broches Arduino Nano
