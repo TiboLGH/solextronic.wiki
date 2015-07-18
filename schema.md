@@ -20,7 +20,7 @@
 <tr><td>D5/8</td><td>OC0B/PD5</td><td>Output</td><td>Commande Alimentation HT </td></tr>
 <tr><td>D6/9</td><td>OC0A/PD6</td><td>Output</td><td>PWM injecteur</td></tr>
 <tr><td>D7/10</td><td>PD7</td><td>Output</td><td>Commande pompe</td></tr>
-<tr><td>D8/11</td><td>PB0</td><td>Input</td><td>Retour mesure HT</td></tr>
+<tr><td>D8/11</td><td>PB0</td><td>Input</td><td>Entree auxiliaire</td></tr>
 <tr><td>D9/12</td><td>OC1A/PB1</td><td>Output</td><td>Commande allumage</td></tr>
 <tr><td>D10/13</td><td>OC1B/PB2</td><td>Output</td><td>Commande injection</td></tr>
 <tr><td>D11/14</td><td>PB3/MOSI</td><td>Output</td><td>Data out SPI</td></tr>
@@ -28,9 +28,9 @@
 <tr><td>D13/16</td><td>PB5/SCK</td><td>Output</td><td>Led interne / horloge SPI</td></tr>
 <tr><td>3v3/17</td><td>/</td><td>Output</td><td>Non Connectee</td></tr>
 <tr><td>AREF/18</td><td>Aref</td><td>Input</td><td>Connectee au +5v</td></tr>
-<tr><td>A0/19</td><td>PC0</td><td>Output</td><td>SS pour SPI</td></tr>
-<tr><td>A1/20</td><td>ADC1/PC1</td><td>Input</td><td>Temperature 1, culasse</td></tr>
-<tr><td>A2/21</td><td>ADC2/PC2</td><td>Input</td><td>Temperature 2, admission</td></tr>
+<tr><td>A0/19</td><td>PC0</td><td>Output</td><td>CS pour SPI</td></tr>
+<tr><td>A1/20</td><td>ADC1/PC1</td><td>Input</td><td>Temperature CLT culasse</td></tr>
+<tr><td>A2/21</td><td>ADC2/PC2</td><td>Input</td><td>Temperature IAT admission</td></tr>
 <tr><td>A3/22</td><td>ADC3/PC3</td><td>Input</td><td>Papillon</td></tr>
 <tr><td>A4/23</td><td>SDA/PC4</td><td>Bidir</td><td>Connexion I2C vers afficheur/boutons</td></tr>
 <tr><td>A5/24</td><td>SDL/PC5</td><td>Bidir</td><td>Connexion I2C vers afficheur/boutons</td></tr>
