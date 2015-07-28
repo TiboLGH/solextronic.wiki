@@ -6,14 +6,14 @@
     * Software de controle : console série
   * **0.2** :
     * Firmware : génération des signaux d'injection et d'allumage avec un timing fixe
-    * Systeme de trace (printf RS232) et assert
-    * Simulation : analyseur de timing allumage et injection
+    * Systeme de trace (printf RS232) et assert _Done_
+    * Simulation : analyseur de timing allumage et injection _Done_
     * Carte : test sur carte avec oscilloscope
     * Software de controle : adoption du protocole de Megasquirt, integration avec TunerStudio
   * **0.3** :
     * Firmware : gestion d'un table d'avance pour l'allumage
     * Calcul : logiciel de calcul des temps/timings d'injection en fonction des signaux d'entrée
-    * Firmware : Gestion de l'afficheur LCD et boutons
+    * Firmware : Gestion de l'afficheur LCD et boutons _Done_
     * Simulation : couplage simulation et logiciel de calcul timing/durée
   * **0.4** :
     * Firmware : gestion de la table de VE pour l'injection
@@ -37,15 +37,14 @@
     * Firmware : service de logs en EEPROM pour mesure de performances
 
 ## ToDo List
-  * Makefile et 1er programme de communication USART : DONE
+  * Makefile et 1er programme de communication USART : _Done_
   * Description des principes généraux
-  * Bloc diagramme général : DONE
-  * Bloc diagramme électronique
+  * Bloc diagramme général : _Done_
   * Bloc diagramme carburant
   * Choix techniques
   * Choix des composants
-  * Schéma faisceau
+  * Schéma faisceau _Done_
   * Relation avec Solexbench
-  * Affichage LCD et boutons
-  * Détails des commandes série : DONE
-  * Simulation : DONE
+  * Affichage LCD et boutons _Done_
+  * Détails des commandes série : _Done_
+  * Simulation : _Done_
