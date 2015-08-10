@@ -1,15 +1,15 @@
 ## Roadmap
   * **0.1** : **Done** (3 décembre 2013):
-    * Firmware : mesure du RPM, mesures des temperatures, tension batterie et position papillon.
-    * Simulation : integration en simulation des mesures externes
-    * Carte : carte de test simplifiée sur plaque à pastilles et generateurs externes de signaux de tests
-    * Software de controle : console série
+    * Firmware : mesure du RPM, mesures des temperatures, tension batterie et position papillon _Done_
+    * Simulation : integration en simulation des mesures externes _Done_
+    * Carte : carte de test simplifiée sur plaque à pastilles et generateurs externes de signaux de tests _Done_
+    * Software de controle : console série _Done_
   * **0.2** : **Done** (5 aout 2015):
-    * Firmware : génération des signaux d'injection et d'allumage avec un timing fixe
+    * Firmware : génération des signaux d'injection et d'allumage avec un timing fixe _Done_
     * Systeme de trace (printf RS232) et assert _Done_
     * Simulation : analyseur de timing allumage et injection _Done_
     * Carte : test sur carte avec oscilloscope
-    * Software de controle : adoption du protocole de Megasquirt, integration avec TunerStudio
+    * Software de controle : adoption du protocole de Megasquirt, integration avec TunerStudio _Done_
   * **0.3** :
     * Firmware : gestion d'un table d'avance pour l'allumage
     * Calcul : logiciel de calcul des temps/timings d'injection en fonction des signaux d'entrée
