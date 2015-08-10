@@ -1,10 +1,10 @@
 ## Roadmap
-  * **0.1** : **Done** :
+  * **0.1** : **Done** (3 décembre 2013):
     * Firmware : mesure du RPM, mesures des temperatures, tension batterie et position papillon.
     * Simulation : integration en simulation des mesures externes
     * Carte : carte de test simplifiée sur plaque à pastilles et generateurs externes de signaux de tests
     * Software de controle : console série
-  * **0.2** :
+  * **0.2** : **Done** (5 aout 2015):
     * Firmware : génération des signaux d'injection et d'allumage avec un timing fixe
     * Systeme de trace (printf RS232) et assert _Done_
     * Simulation : analyseur de timing allumage et injection _Done_
