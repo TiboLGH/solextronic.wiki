@@ -1,124 +1,120 @@
 ## Introduction
 
 Cette page decrit :
-  * le modèle de calcul des signaux d'allumage et d'injection en fonction des entrées
-  * le programme permettant d'appliquer ce modèle
- Les entrées de ce modèle sont : 
+  * le modÃ¨le de calcul des signaux d'allumage et d'injection en fonction des entrÃ©es
+  * le programme permettant d'appliquer ce modÃ¨le
+ Les entrÃ©es de ce modÃ¨le sont : 
   * les tables d'avance et de remplissage
-  * températures moteur et air
-  * position de l'accélerateur
+  * tempÃ©ratures moteur et air
+  * position de l'accÃ©lerateur
   * pression d'admission
   * tension de la batterie
-  * régime moteur
+  * rÃ©gime moteur
 
-Ce même modèle tourne dans le microcontroleur, ce programme permet de la debugger et de l'affiner "confortablement" (avec des sorties graphiques, des conditions stables, pas de contraintes de vitesse/taille de code...).
+Ce mÃªme modÃ¨le tourne dans le microcontroleur, ce programme permet de la debugger et de l'affiner "confortablement" (avec des sorties graphiques, des conditions stables, pas de contraintes de vitesse/taille de code...).
 
-## modèle
+## ModÃ¨le
 ### Injection
-En ce qui concerne l'injection, il y a 2 valeurs à determiner à chaque rotation du moteur :
-  * la durée d'injection
-  * la phase de l'injection (ou temps de démarrage de l'injection par rapport au PMH)
+En ce qui concerne l'injection, il y a 2 valeurs Ã  determiner Ã  chaque rotation du moteur :
+  * la durÃ©e d'injection
+  * la phase de l'injection (ou temps de dÃ©marrage de l'injection par rapport au PMH)
 
-En effet, on réalise ici une injection phasée ou synchrone qui consiste à envoyer le carburant sur une période précise (au moment où le moteur aspire de l'air).  
+En effet, on rÃ©alise ici une injection phasÃ©e ou synchrone qui consiste Ã  envoyer le carburant sur une pÃ©riode prÃ©cise (au moment oÃ¹ le moteur aspire de l'air).  
 
-Pour déterminer le temps d'injection *tInj*, il faut avoir :
-  * la quantité de carburant nécessaire : *Qfuel* (en gramme)
-  * le débit de l'injecteur : *InjRate* (typiquement en cc/min dans les caracteristiques d'injecteur, sera convertit en g/ms en interne)
+Pour dÃ©terminer le temps d'injection *tInj*, il faut avoir :
+  * la quantitÃ© de carburant nÃ©cessaire : *Qfuel* (en gramme)
+  * le dÃ©bit de l'injecteur : *InjRate* (typiquement en cc/min dans les caracteristiques d'injecteur, sera convertit en g/ms en interne)
   * le temps mort d'ouverture de l'injecteur : *InjDeadStart* (en us)
  
-Le débit de l'injecteur est considéré constant (dépends de l'injecteur lui-même et de la pression d'essence), le temps d'ouverture dépends de la tension de la batterie.
-La quantité de carburant à injecter dépends de la formule suivante :
-*QFuel = QAir / AFR*
+Le dÃ©bit de l'injecteur est considÃ©rÃ© constant (dÃ©pends de l'injecteur lui-mÃªme et de la pression d'essence), le temps d'ouverture dÃ©pends de la tension de la batterie.
+La quantitÃ© de carburant Ã  injecter dÃ©pends de la formule suivante :
+  * *QFuel = QAir / AFR*
 
-  * *AFR* est le rapport Air/essence (en masse, pas en volume !). Le rapport idéal est de 14.7 pour l'essence pure.
-   * une valeur plus élevée appauvrit le mélange, on consomme moins (mais la puissance baisse, on risque la surchauffe)
-   * une valeur plus faible enrichit le mélange, on consomme plus. La puissance augmente (jusqu'à être vraiment trop riche)
-   * Pour solextronic, on va viser une valeur constante de 12.0 qui donne la meilleure puissance d'aprês [http://www.megamanual.com/begintuning.htm#chemistry]. Au diable la conso ! 
-   * Cette valeur est tout de même réglable.
-  * *QAir* est la quantitée d'air admise à chaque tour de moteur.
+   * *AFR* est le rapport Air/essence (en masse, pas en volume !). Le rapport idÃ©al est de 14.7 pour l'essence pure.
+    * une valeur plus Ã©levÃ©e appauvrit le mÃ©lange, on consomme moins (mais la puissance baisse, on risque la surchauffe)
+    * une valeur plus faible enrichit le mÃ©lange, on consomme plus. La puissance augmente (jusqu'Ã  Ãªtre vraiment trop riche)
+    * Pour solextronic, on va viser une valeur constante de 12.0 qui donne la meilleure puissance d'aprÃ¨s [http://www.megamanual.com/begintuning.htm#chemistry]. Au diable la conso ! 
+    * Cette valeur est tout de mÃªme rÃ©glable.
+   * *QAir* est la quantitÃ©e d'air admise Ã  chaque tour de moteur.
   
-*QAir* dépends de plusieurs paramêtres et se calcule à travers [la loi des gaz parfaits](http://fr.wikipedia.org/wiki/Gaz_parfait) :
-*PV = nRT*
+*QAir* dÃ©pends de plusieurs paramÃªtres et se calcule Ã  travers [la loi des gaz parfaits](http://fr.wikipedia.org/wiki/Gaz_parfait) :
+  * *PV = nRT* => *n = PV / RT* avec 
+   * n la quantitÃ©e d'air en mole
+   * P la pression de l'air : sera dÃ©duit du capteur de pression MAP (kPa)
+   * V le volume absorbÃ© Ã  chaque tour, donc la cylindrÃ©e (m3)
+   * R la constante des gaz parfaits (8,3144621 J.mol-1.K-1)
+   * T la temperature d'admission, mesurÃ©e avec le capteur IAT (en Â°kelvin)
 
-*n = PV / RT*
-avec 
-  * n la quantitée d'air en mole
-  * P la pression de l'air : sera déduit du capteur de pression MAP (kPa)
-  * V le volume absorbé à chaque tour, donc la cylindrée (m3)
-  * R la constante des gaz parfaits (8,3144621 J.mol-1.K-1)
-  * T la temperature d'admission, mesurée avec le capteur IAT (en Â°kelvin)
-
-*QAir* se déduit de *n* à  travers la masse molaire de l'air (*MMair*):
-   *QAir = n . MMAir*
+*QAir* se dÃ©duit de *n* Ã Â  travers la masse molaire de l'air (*MMair*):
+  * *QAir = n . MMAir*
 Et donc 
-   *QFuel = QAir / AFR*
-   *QFuel = n . MMAir / AFR* 	
-   *QFuel = MMAir/AFR . PV / RT*
+   * *QFuel = QAir / AFR*
+   * *QFuel = n . MMAir / AFR* 	
+   * *QFuel = MMAir/AFR . PV / RT*
 
-Tout parait simple ! Sauf qu'il y a quelques "détails":
-  * La pression dans le cylindre n'est pas tout à fait la pression dans la tubulure d'admission mesurée par le capteur MAP. En effet, le cylindre ne se "remplit" pas parfaitement (pertes dans le carter, les transferts, l'échappement...)
-C'est ce qu'on va appeler le remplissage ou VE ("Volumetric Efficiency" en anglais). C'est le gros point de réglage, sachant que ce remplissage varie en fonction du régime, de la charge et du moteur.
-On en déduit :
-*P = VE(RPM, load) * MAP*
+Tout parait simple ! Sauf qu'il y a quelques "dÃ©tails":
+  * La pression dans le cylindre n'est pas tout Ã  fait la pression dans la tubulure d'admission mesurÃ©e par le capteur MAP. En effet, le cylindre ne se "remplit" pas parfaitement (pertes dans le carter, les transferts, l'Ã©chappement...)
+C'est ce qu'on va appeler le remplissage ou VE ("Volumetric Efficiency" en anglais). C'est le gros point de rÃ©glage, sachant que ce remplissage varie en fonction du rÃ©gime, de la charge et du moteur.
+On en dÃ©duit :
+   * *P = VE(RPM, load) * MAP*
+  * La temperature mesurÃ©e Ã  l'admission n'est pas exactement la tempÃ©rature dans la chambre de combustion : il faut donc inclure un biais (plus ou moins pifomÃ©trique).
 
-  * La temperature mesurée à l'admission n'est pas exactement la température dans la chambre de combustion : il faut donc inclure un biais (plus ou moins pifométrique).
-
-On en déduit l'équation complete :
-*QFuel = MMAir/AFR . PV /RT*
-*QFuel = MMAir/AFR . VE(RPM, load).MAP.CYL / RT*
-*QFuel = MMAir/AFR . VE(RPM, load).MAP.CYL / (R.(IAT + 273))*
-*QFuel = MMAir.CYL/(AFR.R) . VE(RPM, load).MAP / (IAT + 273)*
-*QFuel = K . VE(RPM, load).MAP / (IAT + 273)*
+On en dÃ©duit l'Ã©quation complete :
+  * *QFuel = MMAir/AFR . PV /RT*
+  * *QFuel = MMAir/AFR . VE(RPM, load).MAP.CYL / RT*
+  * *QFuel = MMAir/AFR . VE(RPM, load).MAP.CYL / (R.(IAT + 273))*
+  * *QFuel = MMAir.CYL/(AFR.R) . VE(RPM, load).MAP / (IAT + 273)*
+  * *QFuel = K . VE(RPM, load).MAP / (IAT + 273)*
 
 *K* regroupe les constantes et pseudo-constantes (AFR et CYL qui ne changent pas en cours de fonctionnement).
-*K = MMAir.CYL / AFR.R*
+  * *K = MMAir.CYL / AFR.R*
 
-Cette équation donne la quantité idéale de carburant. Cette valeur doit être modifiée dans plusieurs cas dynamiques :
-  * juste après le démarrage : *warmupEnrich* jusqu'à obtenir la bonne temperature de moteur (capteur CLT)
-  * à l'ouverture des gaz (reprise) : *tpsEnrich*
-  * par un biais ajouté par le pilote à travers l'interface bouton/LCD : *runBias*
-  * en cas de fermeture des gaz (deccélération) : *deccFuel*
-  * en cas de surchauffe, on va enrichir le mélange pour améliorer le refroidissement : *overHeatEnrich*
+Cette Ã©quation donne la quantitÃ© idÃ©ale de carburant. Cette valeur doit Ãªtre modifiÃ©e dans plusieurs cas dynamiques :
+  * juste aprÃ¨s le dÃ©marrage : *warmupEnrich* jusqu'Ã  obtenir la bonne temperature de moteur (capteur CLT)
+  * Ã  l'ouverture des gaz (reprise) : *tpsEnrich*
+  * par un biais ajoutÃ© par le pilote Ã  travers l'interface bouton/LCD : *runBias*
+  * en cas de fermeture des gaz (deccÃ©lÃ©ration) : *deccFuel*
+  * en cas de surchauffe, on va enrichir le mÃ©lange pour amÃ©liorer le refroidissement : *overHeatEnrich*
 
-Ce sont les cas les plus simples. En temps que moteur destiné à la compétition, on peut se limiter aux cas les plus simple : le démarrage à -30°C ou la diminution de la pollution ne sont pas des critères importants dans notre cas, on peut largement se concentrer sur la puissance max à tous les régimes et le comportement en cas d'ouverture/fermeture rapide des gaz (on est rarement à mi-gaz...). 
+Ce sont les cas les plus simples. En temps que moteur destinÃ© Ã  la compÃ©tition, on peut se limiter aux cas les plus simple : le dÃ©marrage Ã  -30Â°C ou la diminution de la pollution ne sont pas des critÃ¨res importants dans notre cas, on peut largement se concentrer sur la puissance max Ã  tous les rÃ©gimes et le comportement en cas d'ouverture/fermeture rapide des gaz (on est rarement Ã  mi-gaz...). 
 
-A partir de *QFuel*, on peut déterminer la durée d'injection *InjPW*:
-*InjPW = QFuel/InjRate + InjDeadStart(Vbat)*
+A partir de *QFuel*, on peut dÃ©terminer la durÃ©e d'injection *InjPW*:
+  * *InjPW = QFuel/InjRate + InjDeadStart(Vbat)*
 
 
-Quelques sites donnant des explications détaillées (mais en anglais et avec des unites americaines) :
+Quelques sites donnant des explications dÃ©taillÃ©es (mais en anglais et avec des unites americaines) :
   * [http://www.megamanual.com/v22manual/mfuel.htm#law](Megasquirt How controllers work). 
   * [http://www.megamanual.com/ms2/tune.htm](Megasquirt Tuning guide).
   * [http://www.ecotrons.com/files/Small%20engine%20EFI%20tuning%20guide.pdf](Ecotrons Tuning guide).
   
   
-## Méthode de réglages
-Le réglage des tables de VE et d'avance à l'allumage sur toute la plage de fonctionnement est une opération difficile sans matériel adapté.
-La plupart des fabriquants d'ECU conseille d'utiliser un banc de mesure de puissance et une sonde lambda "wide band" (qui permet de mesure l'AFR à travers les gaz d'échappement). 
-Les sites de réglages se basent beaucoup sur la sonde lambda et des tests sur routes, principalement parce que le test sur un banc de mesure de puissance est très couteux pour une voiture (il faut en plus un banc dit "statique" qui agit comme un frein et non "dynamique" qui mesure la puissance à travers l'accélération).
+## MÃ©thode de rÃ©glages
+Le rÃ©glage des tables de VE et d'avance Ã  l'allumage sur toute la plage de fonctionnement est une opÃ©ration difficile sans matÃ©riel adaptÃ©.
+La plupart des fabriquants d'ECU conseille d'utiliser un banc de mesure de puissance et une sonde lambda "wide band" (qui permet de mesure l'AFR Ã  travers les gaz d'Ã©chappement). 
+Les sites de rÃ©glages se basent beaucoup sur la sonde lambda et des tests sur routes, principalement parce que le test sur un banc de mesure de puissance est trÃ¨s couteux pour une voiture (il faut en plus un banc dit "statique" qui agit comme un frein et non "dynamique" qui mesure la puissance Ã  travers l'accÃ©lÃ©ration).
 
-Dans le cas du Solex, c'est un peu différent : la réalisation d'un banc de mesure de puissance est possible pour un cout raisonnable (objectif vers les 200€) et la procedure de réglage devient plus simple.
-De plus, en tant que moteur de compétition, on peut envisager pas mal d'évolution et donc de re-réglage : il faut une procédure la plus automatisée possible pour pouvoir refaire cette optimisation à chaque évolution mécanique.
+Dans le cas du Solex, c'est un peu diffÃ©rent : la rÃ©alisation d'un banc de mesure de puissance est possible pour un cout raisonnable (objectif vers les 200â‚¬) et la procedure de rÃ©glage devient plus simple.
+De plus, en tant que moteur de compÃ©tition, on peut envisager pas mal d'Ã©volution et donc de re-rÃ©glage : il faut une procÃ©dure la plus automatisÃ©e possible pour pouvoir refaire cette optimisation Ã  chaque Ã©volution mÃ©canique.
 
 Pour cela, le developpement d'un banc de mesure de puissance statique est un point important. Il permettra :
-  * de faire les premiers réglages de façon "confortable" dans un evironnement controlé plutot que sur la route
+  * de faire les premiers rÃ©glages de faÃ§on "confortable" dans un evironnement controlÃ© plutot que sur la route
   * de faire l'optimisation semi-automatique des courbes d'injection et d'allumage
-  * de mesurer et comparer les performances moteur à chaque modification mécanique
+  * de mesurer et comparer les performances moteur Ã  chaque modification mÃ©canique
 
-Ce banc pourrait être basé sur un alternateur automobile comme présenté [http://bernique.free.fr/vsx25/forum/Banc%20mesure%20de%20couple.pdf](sur le site de Bernique).
+Ce banc pourrait Ãªtre basÃ© sur un alternateur automobile comme prÃ©sentÃ© [http://bernique.free.fr/vsx25/forum/Banc%20mesure%20de%20couple.pdf](sur le site de Bernique).
 TODO : conception d'un banc de mesure de puissance/optimisation des tables injection/allumage.
 
 ## Logiciel
 ### Fonctionnalites
 
   * calcul de la taille d'injecteur optimal
-  * calcul des timings d'avance à l'allumage pour comparaison avec la simulation
+  * calcul des timings d'avance Ã  l'allumage pour comparaison avec la simulation
   * calcul des timings d'injection pour comparaison avec la simulation
 
 ### Compilation
 Ce logiciel fonctionne sous Linux avec les bibliotheques suivantes :
   * [http://ndevilla.free.fr/iniparser/index.html](iniparser) et [http://ndevilla.free.fr/gnuplot/index.html](gnuplot_i) de Nicolas Devillard
-  * [http://www.gnuplot.info/](GNUplot) installé
+  * [http://www.gnuplot.info/](GNUplot) installÃ©
 
 La compilation se fait avec la commande suivante :
 ```
@@ -128,10 +124,10 @@ make
 
 ### Utilisation
 #### Fichier de configuration
-Le fichier model.ini contient l'ensemble des parametres nécessaires au calcul
+Le fichier model.ini contient l'ensemble des parametres nÃ©cessaires au calcul
 
 #### Tables
-Les tables sont typiquement stockées dans les fichiers ignition.csv et injection.csv.
+Les tables sont typiquement stockÃ©es dans les fichiers ignition.csv et injection.csv.
 Il doit y avoir exactement 11 lignes (1 par RPM + 1 d'en-tete) et 11 colonnes (1 par charge + 1 d'en-tete).
 Le fichier ignition.csv doit comporter le keyword "Ignition" sur la 1ere ligne, 1ere colonne. Pareil pour le fichier injection.csv avec le keyword "Injection".
 
