@@ -70,9 +70,9 @@ On en déduit l'équation complete :
   * *K = MMAir.CYL.Patm / AFR.R*
   
 Comment déterminer VE(RPM, load, MAP) ? Et bien c'est là tout le problème. En fait, on va passer par une table qui va donner ce fameux VE en fonction du régime (RPM) et de la charge (*load*). Dans ce parametre *load*, variant de 0 à 100%, on peut inclure :
-	* la pression dans l'admission : c'est une cartograhie P/N
-	* la position du papillon des gaz : c'est une cartographie alpha/N
-	* un débitmetre (capteur MAF) : c'est une cartographie D/N (D pour débit)
+  * la pression dans l'admission : c'est une cartograhie P/N
+  * la position du papillon des gaz : c'est une cartographie alpha/N
+  * un débitmetre (capteur MAF) : c'est une cartographie D/N (D pour débit)
 Pour commencer, on va utiliser une cartographie alpha/N, réputée suffisant sur les moteurs "de course" (comprendre pas fait pour les mi-régimes).
 
 Cette équation donne la quantité idéale de carburant. Cette valeur doit être modifiée dans plusieurs cas dynamiques :
@@ -96,11 +96,13 @@ avec
 
 A partir de *QFuel*, on peut déterminer la durée d'injection *InjPW*:
   * *InjPW = QFuel/InjRate + InjOpen(Vbat)*
+
 avec InjOpen(Vbat) une table qui donne le temps d'ouverture de l'injecteur en fonction de la tension de la batterie.
 
 Reste à déterminer à partir de quand on peut lancer l'injection de carburant. L'idée est de démarrer l'injection quand les clapets d'admission s'ouvrent pour profiter de la colonne d'air en mouvement.
 Cette valeur va dépendre du moteur et est défini par un angle après le PMH.
-  * * TstartInj = AngleClapet . Tcycle / 360 *
+  * *TstartInj = AngleClapet . Tcycle / 360*
+
 Avec Tcycle le temps pour un tour moteur.
 
 Pour Tcycle, on remarque que on a besoin de sa valeur avant de pouvoir le mesurer ! Pour tenir compte de la variation de régime, on va "prédire" la valeur du prochain cycle en fonction des cycles précédents :
