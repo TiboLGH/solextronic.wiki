@@ -24,7 +24,7 @@ En effet, on réalise ici une injection phasée ou synchrone qui consiste à env
 Pour déterminer le temps d'injection *tInj*, il faut avoir :
   * la quantité de carburant nécessaire : *Qfuel* (en gramme)
   * le débit de l'injecteur : *InjRate* (typiquement en cc/min dans les caracteristiques d'injecteur, sera convertit en g/ms en interne)
-  * le temps mort d'ouverture de l'injecteur : *InjDeadStart* (en us)
+  * le temps mort d'ouverture de l'injecteur : *InjOpen* (en us)
  
 Le débit de l'injecteur est considéré constant (dépends de l'injecteur lui-même et de la pression d'essence), le temps d'ouverture dépends de la tension de la batterie.
 La quantité de carburant à injecter dépends de la formule suivante :
@@ -51,36 +51,65 @@ Et donc
    * *QFuel = QAir / AFR*
    * *QFuel = n . MMAir / AFR* 	
    * *QFuel = MMAir/AFR . PV / RT*
-
+   
 Tout parait simple ! Sauf qu'il y a quelques "détails":
-  * La pression dans le cylindre n'est pas tout à fait la pression dans la tubulure d'admission mesurée par le capteur MAP. En effet, le cylindre ne se "remplit" pas parfaitement (pertes dans le carter, les transferts, l'échappement...)
-C'est ce qu'on va appeler le remplissage ou VE ("Volumetric Efficiency" en anglais). C'est le gros point de réglage, sachant que ce remplissage varie en fonction du régime, de la charge et du moteur.
+  * La pression dans le cylindre n'est pas tout à fait la pression dans la tubulure d'admission mesurée par le capteur MAP. En effet, le cylindre ne se "remplit" pas parfaitement (pertes dans le carter, les transferts, l'échappement...). De plus, la mesure fait par le capteur MAP risque d'être diffcile à exploiter sur un 2 temps mono-cylindre. 
+  Pour tenir compte de ces phénomènes, on va introduire un facteur VE appeler le remplissage ou VE ("Volumetric Efficiency" en anglais). C'est le gros point de réglage, sachant que ce remplissage varie en fonction du régime, de la charge et du moteur.
 On en déduit :
-   * *P = VE(RPM, load) * MAP*
+   * *P = VE(RPM, load, MAP).Patm*
   * La temperature mesurée à l'admission n'est pas exactement la température dans la chambre de combustion : il faut donc inclure un biais (plus ou moins pifométrique).
 
 On en déduit l'équation complete :
   * *QFuel = MMAir/AFR . PV /RT*
-  * *QFuel = MMAir/AFR . VE(RPM, load).MAP.CYL / RT*
-  * *QFuel = MMAir/AFR . VE(RPM, load).MAP.CYL / (R.(IAT + 273))*
-  * *QFuel = MMAir.CYL/(AFR.R) . VE(RPM, load).MAP / (IAT + 273)*
-  * *QFuel = K . VE(RPM, load).MAP / (IAT + 273)*
+  * *QFuel = MMAir/AFR . VE(RPM, load, MAP).Patm.CYL / RT*
+  * *QFuel = MMAir/AFR . VE(RPM, load, MAP).Patm.CYL / (R.(IAT + 273))*
+  * *QFuel = MMAir.CYL/(AFR.R) . VE(RPM, load, MAP).Patm / (IAT + 273)*
+  * *QFuel = K . VE(RPM, load, MAP) / (IAT + 273)*
 
-*K* regroupe les constantes et pseudo-constantes (AFR et CYL qui ne changent pas en cours de fonctionnement).
-  * *K = MMAir.CYL / AFR.R*
+*K* regroupe les constantes et pseudo-constantes (AFR et CYL qui ne changent pas en cours de fonctionnement, Patm est mesuré une fois au démarrage).
+  * *K = MMAir.CYL.Patm / AFR.R*
+  
+Comment déterminer VE(RPM, load, MAP) ? Et bien c'est là tout le problème. En fait, on va passer par une table qui va donner ce fameux VE en fonction du régime (RPM) et de la charge (*load*). Dans ce parametre *load*, variant de 0 à 100%, on peut inclure :
+	* la pression dans l'admission : c'est une cartograhie P/N
+	* la position du papillon des gaz : c'est une cartographie alpha/N
+	* un débitmetre (capteur MAF) : c'est une cartographie D/N (D pour débit)
+Pour commencer, on va utiliser une cartographie alpha/N, réputée suffisant sur les moteurs "de course" (comprendre pas fait pour les mi-régimes).
 
 Cette équation donne la quantité idéale de carburant. Cette valeur doit être modifiée dans plusieurs cas dynamiques :
-  * juste après le démarrage : *warmupEnrich* jusqu'à obtenir la bonne temperature de moteur (capteur CLT)
-  * à l'ouverture des gaz (reprise) : *tpsEnrich*
+  * pendant le démarrage (cranking) : *startEnrich*, cet enrichissement s'arrête des que on passe les 1000 tr/min. C'est une valeur fixe.
+  * juste après le démarrage : *afterStartEnrich* qui dure 60sec et dont la valeur dépends de la température de démarrage.
+  ![(https://github.com/TiboLGH/solextronic/wiki/img/startEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/startEnrich.png)
+  * sur le plus long terme : *warmupEnrich* jusqu'à obtenir la bonne temperature de moteur (capteur CLT)
+    ![(https://github.com/TiboLGH/solextronic/wiki/img/warmupEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/warmupEnrich.png)
+  * à l'ouverture des gaz (reprise) : *accEnrich* basée sur la vitesse de variation du TPS.
+    ![(https://github.com/TiboLGH/solextronic/wiki/img/accEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/accEnrich.png)
   * par un biais ajouté par le pilote à travers l'interface bouton/LCD : *runBias*
-  * en cas de fermeture des gaz (deccélération) : *deccFuel*
+  * en cas de fermeture des gaz (deccélération) : *decEnrich*
   * en cas de surchauffe, on va enrichir le mélange pour améliorer le refroidissement : *overHeatEnrich*
 
 Ce sont les cas les plus simples. En temps que moteur destiné à la compétition, on peut se limiter aux cas les plus simple : le démarrage à -30°C ou la diminution de la pollution ne sont pas des critères importants dans notre cas, on peut largement se concentrer sur la puissance max à tous les régimes et le comportement en cas d'ouverture/fermeture rapide des gaz (on est rarement à mi-gaz...). 
+On arrive donc à la formule suivante:
+  
+  * *QFuel = K . VE(RPM, load, MAP) / (IAT + 273)  . enrich / 100*
+avec
+  * *enrich = afterStartEnrich + warmupEnrich + accEnrich*
 
 A partir de *QFuel*, on peut déterminer la durée d'injection *InjPW*:
-  * *InjPW = QFuel/InjRate + InjDeadStart(Vbat)*
+  * *InjPW = QFuel/InjRate + InjOpen(Vbat)*
+avec InjOpen(Vbat) une table qui donne le temps d'ouverture de l'injecteur en fonction de la tension de la batterie.
 
+Reste à déterminer à partir de quand on peut lancer l'injection de carburant. L'idée est de démarrer l'injection quand les clapets d'admission s'ouvrent pour profiter de la colonne d'air en mouvement.
+Cette valeur va dépendre du moteur et est défini par un angle après le PMH.
+  * * TstartInj = AngleClapet . Tcycle / 360 *
+Avec Tcycle le temps pour un tour moteur.
+
+Pour Tcycle, on remarque que on a besoin de sa valeur avant de pouvoir le mesurer ! Pour tenir compte de la variation de régime, on va "prédire" la valeur du prochain cycle en fonction des cycles précédents :
+  * *Tcycle = Tcycle(N-1) + (Tcycle(N-1) - Tcycle(N-2))*
+  * *Tcycle = 2.Tcycle(N-1) - Tcycle(N-2)*
+
+### Allumage
+
+  
 
 Quelques sites donnant des explications détaillées (mais en anglais et avec des unites americaines) :
   * [http://www.megamanual.com/v22manual/mfuel.htm#law](Megasquirt How controllers work). 
