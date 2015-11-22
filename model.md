@@ -76,14 +76,14 @@ Comment déterminer VE(RPM, load, MAP) ? Et bien c'est là tout le problème. En
 Pour commencer, on va utiliser une cartographie alpha/N, réputée suffisant sur les moteurs "de course" (comprendre pas fait pour les mi-régimes).
 
 Cette équation donne la quantité idéale de carburant. Cette valeur doit être modifiée dans plusieurs cas dynamiques :
-  * pendant le démarrage (cranking) : *startEnrich*, cet enrichissement s'arrête des que on passe les 1000 tr/min. C'est une valeur fixe.
+  * pendant le démarrage (cranking) : *startInj*, cette valeur s'arrête dès que l'on passe les 1000 tr/min. C'est une valeur fixe.
   * juste après le démarrage : *afterStartEnrich* qui dure 60sec et dont la valeur dépends de la température de démarrage.
   ![(https://github.com/TiboLGH/solextronic/wiki/img/startEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/startEnrich.png)
   * sur le plus long terme : *warmupEnrich* jusqu'à obtenir la bonne temperature de moteur (capteur CLT)
     ![(https://github.com/TiboLGH/solextronic/wiki/img/warmupEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/warmupEnrich.png)
   * à l'ouverture des gaz (reprise) : *accEnrich* basée sur la vitesse de variation du TPS.
     ![(https://github.com/TiboLGH/solextronic/wiki/img/accEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/accEnrich.png)
-  * par un biais ajouté par le pilote à travers l'interface bouton/LCD : *runBias*
+  * par un biais ajouté par le pilote à travers l'interface bouton/LCD : *injOffset*
   * en cas de fermeture des gaz (deccélération) : *decEnrich*
   * en cas de surchauffe, on va enrichir le mélange pour améliorer le refroidissement : *overHeatEnrich*
 
@@ -110,6 +110,27 @@ Pour Tcycle, on remarque que on a besoin de sa valeur avant de pouvoir le mesure
   * *Tcycle = 2.Tcycle(N-1) - Tcycle(N-2)*
 
 ### Allumage
+Le réglage dynamique de l'avance à l'allumage est un peu plus simple, ou plutot il y a moins de formule et potentiellement plus de "feeling" ;-).
+
+Comme pour l'injection, une table va déterminer l'avance à appliquer en fonction du régime (*RPM*) et de la charge (*load*). Cette table aura les même entrées que la table de VE pour réduire un peu l'occupation mémoire.
+Cette table donnera l'avance par rapport au PMH en deg, valeur qui sera convertie en timing à travers :
+  * *Tigni = (360 -Advance) . Tcycle / 360*
+  
+L'avance sera aussi modifiée dans les cas suivants :
+  * Surchauffe ou surrégime : on appliquera un retard défini par *ignOverheat*
+  * un bias appliqué par le pilote : *ignOffset*
+  * au démarrage (cranking), l'avance sera fixe à *starterAdv* jusqu'à ce que le moteur atteigne 1000tr/min
+
+La courbe de base consiste à avoir une faible avance à très bas régime, puis monter rapidement jusqu'à 25-30° vers 3000tr/min et redescendre doucement jusqu'à 7-10° à 10000 tr/min => voir les courbes du Shadocs comme données de base.
+  
+En plus de l'avance, le logiciel doit gérer le temps de recharge du condensateur. En fait, ce n'est pas obilgatoire, ça permet juste de diminuer la consommation éléectrique.
+Pour cela il va falloir déterminer le temps nécessaire au convertisseur haute-tension pour charger le condensateur du cicuit CDI à la valeur attendue (~300-320v).
+Cette valeur dépendre de la tension de la batterie, étude un peu plus précise à faire.
+
+
+### Autres points
+  * PMH et détecteur
+  * influence de la vitesse ??
 
   
 
