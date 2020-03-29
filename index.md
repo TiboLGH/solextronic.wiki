@@ -7,7 +7,7 @@ Solextronic est un boitier d'injection et d'allumage electronique pour Solex.
 ## 2. Design global
 
 
-![http://wiki.solextronic.googlecode.com/git/global.png](http://wiki.solextronic.googlecode.com/git/global.png)
+![](https://github.com/TiboLGH/solextronic/wiki/global.png)
 
 
 ## 3. Principes
