@@ -78,11 +78,11 @@ Pour commencer, on va utiliser une cartographie alpha/N, réputée suffisant sur
 Cette équation donne la quantité idéale de carburant. Cette valeur doit être modifiée dans plusieurs cas dynamiques :
   * pendant le démarrage (cranking) : *startInj*, cette valeur s'arrête dès que l'on passe les 1000 tr/min. C'est une valeur fixe.
   * juste après le démarrage : *afterStartEnrich* qui dure 60sec et dont la valeur dépends de la température de démarrage.
-  ![(https://github.com/TiboLGH/solextronic/wiki/img/startEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/startEnrich.png)
+![](https://github.com/TiboLGH/solextronic/wiki/img/startEnrich.png)
   * sur le plus long terme : *warmupEnrich* jusqu'à obtenir la bonne temperature de moteur (capteur CLT)
-    ![(https://github.com/TiboLGH/solextronic/wiki/img/warmupEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/warmupEnrich.png)
+    ![](https://github.com/TiboLGH/solextronic/wiki/img/warmupEnrich.png)
   * à l'ouverture des gaz (reprise) : *accEnrich* basée sur la vitesse de variation du TPS.
-    ![(https://github.com/TiboLGH/solextronic/wiki/img/accEnrich.png] (https://github.com/TiboLGH/solextronic/wiki/img/accEnrich.png)
+    ![](https://github.com/TiboLGH/solextronic/wiki/img/accEnrich.png)
   * par un biais ajouté par le pilote à travers l'interface bouton/LCD : *injOffset*
   * en cas de fermeture des gaz (deccélération) : *decEnrich*
   * en cas de surchauffe, on va enrichir le mélange pour améliorer le refroidissement : *overHeatEnrich*
@@ -123,7 +123,7 @@ L'avance sera aussi modifiée dans les cas suivants :
 
 La courbe de base consiste à avoir une faible avance à très bas régime, puis monter rapidement jusqu'à 25-30° vers 3000tr/min et redescendre doucement jusqu'à 7-10° à 10000 tr/min => voir les courbes du Shadocs comme données de base.
   
-En plus de l'avance, le logiciel doit gérer le temps de recharge du condensateur. En fait, ce n'est pas obilgatoire, ça permet juste de diminuer la consommation éléectrique.
+En plus de l'avance, le logiciel doit gérer le temps de recharge du condensateur. En fait, ce n'est pas obligatoire, ça permet juste de diminuer la consommation électrique.
 Pour cela il va falloir déterminer le temps nécessaire au convertisseur haute-tension pour charger le condensateur du cicuit CDI à la valeur attendue (~300-320v).
 Cette valeur dépendre de la tension de la batterie, étude un peu plus précise à faire.
 
@@ -142,18 +142,19 @@ Quelques sites donnant des explications détaillées (mais en anglais et avec de
   
 ## Méthode de réglages
 Le réglage des tables de VE et d'avance à l'allumage sur toute la plage de fonctionnement est une opération difficile sans matériel adapté.
-La plupart des fabriquants d'ECU conseille d'utiliser un banc de mesure de puissance et une sonde lambda "wide band" (qui permet de mesure l'AFR à travers les gaz d'échappement). 
-Les sites de réglages se basent beaucoup sur la sonde lambda et des tests sur routes, principalement parce que le test sur un banc de mesure de puissance est très couteux pour une voiture (il faut en plus un banc dit "statique" qui agit comme un frein et non "dynamique" qui mesure la puissance à travers l'accélération).
+La plupart des fabricants d'ECU conseille d'utiliser un banc de mesure de puissance et une sonde lambda "wide band" (qui permet de mesure l'AFR à travers les gaz d'échappement). 
+Les sites de réglages se basent beaucoup sur la sonde lambda et des tests sur routes, principalement parce que le test sur un banc de mesure de puissance est très coûteux pour une voiture (il faut en plus un banc dit "statique" qui agit comme un frein et non "dynamique" qui mesure la puissance à travers l'accélération).
 
-Dans le cas du Solex, c'est un peu différent : la réalisation d'un banc de mesure de puissance est possible pour un cout raisonnable (objectif vers les 200€) et la procedure de réglage devient plus simple.
+Dans le cas du Solex, c'est un peu différent : la réalisation d'un banc de mesure de puissance est possible pour un cout raisonnable (objectif vers les 200€) et la procédure de réglage devient plus simple.
 De plus, en tant que moteur de compétition, on peut envisager pas mal d'évolution et donc de re-réglage : il faut une procédure la plus automatisée possible pour pouvoir refaire cette optimisation à chaque évolution mécanique.
 
-Pour cela, le developpement d'un banc de mesure de puissance statique est un point important. Il permettra :
-  * de faire les premiers réglages de façon "confortable" dans un evironnement controlé plutot que sur la route
+Pour cela, le développement d'un banc de mesure de puissance statique est un point important. Il permettra :
+  * de faire les premiers réglages de façon "confortable" dans un environnement contrôlé plutôt que sur la route
   * de faire l'optimisation semi-automatique des courbes d'injection et d'allumage
   * de mesurer et comparer les performances moteur à chaque modification mécanique
 
-Ce banc pourrait être basé sur un alternateur automobile comme présenté [http://bernique.free.fr/vsx25/forum/Banc%20mesure%20de%20couple.pdf](sur le site de Bernique).
+Ce banc pourrait être basé sur un alternateur automobile comme présenté [sur le site de Bernique](http://bernique.free.fr/vsx25/forum/Banc%20mesure%20de%20couple.pdf).
+
 TODO : conception d'un banc de mesure de puissance/optimisation des tables injection/allumage.
 
 ## Logiciel
