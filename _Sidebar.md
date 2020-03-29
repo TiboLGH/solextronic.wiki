@@ -1,4 +1,4 @@
-  * [Home](readme)
+  * [Home](index)
   * [Firmware](firmware)
    * [Commandes](commands)
    * [Tests auto](results)
