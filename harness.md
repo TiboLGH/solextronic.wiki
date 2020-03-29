@@ -14,8 +14,7 @@ Le faisceau permet de connecter le boitier Solextronic aux capteurs et actionneu
 
 # Schema general
 
-![https://github.com/TiboLGH/solextronic/blob/master/hardware/harness/harness.png]
-(https://github.com/TiboLGH/solextronic/blob/master/hardware/harness/harness.png)
+![](https://github.com/TiboLGH/solextronic/blob/master/hardware/harness/harness.png)
 
 
 
