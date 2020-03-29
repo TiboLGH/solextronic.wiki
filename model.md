@@ -39,11 +39,11 @@ La quantité de carburant à injecter dépends de la formule suivante :
   
 *QAir* dépends de plusieurs paramêtres et se calcule à travers [la loi des gaz parfaits](http://fr.wikipedia.org/wiki/Gaz_parfait) :
   * *PV = nRT* => *n = PV / RT* avec 
-   * n la quantitée d'air en mole
-   * P la pression de l'air : sera déduit du capteur de pression MAP (kPa)
-   * V le volume absorbé à chaque tour, donc la cylindrée (m3)
-   * R la constante des gaz parfaits (8,3144621 J.mol-1.K-1)
-   * T la temperature d'admission, mesurée avec le capteur IAT (en °kelvin)
+    * n la quantitée d'air en mole
+    * P la pression de l'air : sera déduit du capteur de pression MAP (kPa)
+    * V le volume absorbé à chaque tour, donc la cylindrée (m3)
+    * R la constante des gaz parfaits (8,3144621 J.mol-1.K-1)
+    * T la temperature d'admission, mesurée avec le capteur IAT (en °kelvin)
 
 *QAir* se déduit de *n* à  travers la masse molaire de l'air (*MMair*):
   * *QAir = n . MMAir*
@@ -56,8 +56,8 @@ Tout parait simple ! Sauf qu'il y a quelques "détails":
   * La pression dans le cylindre n'est pas tout à fait la pression dans la tubulure d'admission mesurée par le capteur MAP. En effet, le cylindre ne se "remplit" pas parfaitement (pertes dans le carter, les transferts, l'échappement...). De plus, la mesure fait par le capteur MAP risque d'être diffcile à exploiter sur un 2 temps mono-cylindre. 
   Pour tenir compte de ces phénomènes, on va introduire un facteur VE appeler le remplissage ou VE ("Volumetric Efficiency" en anglais). C'est le gros point de réglage, sachant que ce remplissage varie en fonction du régime, de la charge et du moteur.
 On en déduit :
-   * *P = VE(RPM, load, MAP).Patm*
-  * La temperature mesurée à l'admission n'est pas exactement la température dans la chambre de combustion : il faut donc inclure un biais (plus ou moins pifométrique).
+  * *P = VE(RPM, load, MAP).Patm*
+  * La température mesurée à l'admission n'est pas exactement la température dans la chambre de combustion : il faut donc inclure un biais (plus ou moins pifométrique).
 
 On en déduit l'équation complete :
   * *QFuel = MMAir/AFR . PV /RT*
@@ -92,7 +92,7 @@ On arrive donc à la formule suivante:
   
   * *QFuel = K . VE(RPM, load, MAP) / (IAT + 273)  . enrich / 100*
 avec
-  * *enrich = afterStartEnrich + warmupEnrich + accEnrich*
+    * *enrich = afterStartEnrich + warmupEnrich + accEnrich*
 
 A partir de *QFuel*, on peut déterminer la durée d'injection *InjPW*:
   * *InjPW = QFuel/InjRate + InjOpen(Vbat)*
@@ -134,10 +134,11 @@ Cette valeur dépendre de la tension de la batterie, étude un peu plus précise
 
   
 
-Quelques sites donnant des explications détaillées (mais en anglais et avec des unites americaines) :
-  * [http://www.megamanual.com/v22manual/mfuel.htm#law](Megasquirt How controllers work). 
-  * [http://www.megamanual.com/ms2/tune.htm](Megasquirt Tuning guide).
-  * [http://www.ecotrons.com/files/Small%20engine%20EFI%20tuning%20guide.pdf](Ecotrons Tuning guide).
+Quelques sites donnant des explications détaillées (mais en anglais et avec des unités américaines) :
+[Megasquirt Tuning guide](url)
+  * [Megasquirt How controllers work](http://www.megamanual.com/v22manual/mfuel.htm#law). 
+  * [Megasquirt Tuning guide](http://www.megamanual.com/ms2/tune.htm).
+  * [Ecotrons Tuning guide](http://www.ecotrons.com/files/Small%20engine%20EFI%20tuning%20guide.pdf).
   
   
 ## Méthode de réglages
