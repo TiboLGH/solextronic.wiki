@@ -165,15 +165,17 @@ TODO : conception d'un banc de mesure de puissance/optimisation des tables injec
   * calcul des timings d'avance à l'allumage pour comparaison avec la simulation
   * calcul des timings d'injection pour comparaison avec la simulation
 
-### Compilation
-Ce logiciel fonctionne sous Linux avec les bibliotheques suivantes :
-  * [http://ndevilla.free.fr/iniparser/index.html](iniparser) et [http://ndevilla.free.fr/gnuplot/index.html](gnuplot_i) de Nicolas Devillard
-  * [http://www.gnuplot.info/](GNUplot) installé
+### Installation
+Ce logiciel est écrit en Python (Python3) avec les bibliothèques suivantes:
+  * [Numpy](https://numpy.org/) 
+  * [Matplotlib](https://matplotlib.org/) 
 
-La compilation se fait avec la commande suivante :
+Note: les 1ere version étaient écrites en C mais étaient trop lourdes à développer pour être vraiment utiles. 
+
+L'installation des dépendances se fait avec les commandes suivantes :
 ```
-cd model/
-make
+pip3 install numpy
+pip3 install matplotlib
 ```
 
 ### Utilisation
@@ -186,15 +188,49 @@ Il doit y avoir exactement 11 lignes (1 par RPM + 1 d'en-tete) et 11 colonnes (1
 Le fichier ignition.csv doit comporter le keyword "Ignition" sur la 1ere ligne, 1ere colonne. Pareil pour le fichier injection.csv avec le keyword "Injection".
 
 #### Lancement
-
 ```
-
-solextronic/solextronic/model} ./model.exe -h
-usage : ./model.exe [options]
+solextronic/solextronic/model} model.py -h
+usage : ./model.py [options]
 Les options valides sont :
 -h             affiche ce message
--g             affichage des graphes (avec gnuplot)
+-
 -v             affichage des traces de debug
 -f             calcul du debit de l'injecteur (calcul des tables de timings par default)
 -i <inifile>   utilisation du fichier <inifile> a la place de model.ini
+```
+
+#### Mode *test*
+Ce mode est utilisé typiquement par le module de simulation pour vérifier les calculs fait par le firmware.
+Dans ce mode, *model.py* lit les fichiers de configurations (image de la config stockée en EEPROM) et l'état courant (image de la structure *gState*) pour effectuer le calcul d'injection et d'allumage.
+
+```
+> model.py testinj -e eeprom.bin -g gstate.bin -o result.bin
+> model.py testign -e eeprom.bin -g gstate.bin -o result.bin
+```
+
+#### Mode *analyse*
+Ce mode est utilisé pour faire des simulations de scenarios et extraire les courbes injection/allumages correspondantes.
+Plusieurs scenarios seront implementés :
+  * démarrage (*cranking*)
+  * ralenti
+  * accélération
+  * décceleration
+  * surchauffe
+
+```
+Liste les scenarios disponibles
+  > model.py analyze -l
+Lance le scenario "exemple"
+  > model.py analyze -r "exemple"
+```
+
+#### Lecture/ecriture EEPROM/état
+Le fichier *convert.py* permet d'encoder/décoder des fichiers binaires EEPROM et state (état courant). Il permet aussi d'extraire/écrire les tables de cartographie pour l'injection et l'allumage à partir de fichiers CSV simples.
+```
+Conversion binaire vers JSON (le type de structure est devinée automatiquement):
+ > convert.py bin2json -i eeprom.bin -o eeprom.json
+Conversion JSON vers binaire:
+ > convert.py json2bin -i eeprom.json -o eeprom.bin
+Extraction cartographie (bin ou json détecté automatiquement):
+ > convert.py extractcsv -i eeprom.bin -o carto.csv
 ```
